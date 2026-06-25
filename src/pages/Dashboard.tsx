@@ -101,7 +101,7 @@ export const Dashboard: React.FC = () => {
     try {
       const text = await generateInventoryInsights(productsData, recentAlerts);
       // Clean up the text and split by newlines or bullet points
-      const points = text.split('\n').map(p => p.replace(/^- /, '').trim()).filter(p => p.length > 0);
+      const points = (text as string).split('\n').map((p: string) => p.replace(/^- /, '').trim()).filter((p: string) => p.length > 0);
       setAiInsights(points);
       toast.success('Insights generated!', { id: toastId });
     } catch (error: any) {

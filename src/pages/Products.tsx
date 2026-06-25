@@ -179,7 +179,7 @@ export const Products: React.FC = () => {
         finalQuantity = -finalQuantity;
       }
 
-      const { data, error } = await supabase.rpc('adjust_inventory', {
+      const { error } = await supabase.rpc('adjust_inventory', {
         p_product_id: adjustProduct.id,
         p_adjustment_quantity: finalQuantity,
         p_reason: adjustReason
